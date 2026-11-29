@@ -1,34 +1,59 @@
 {
   "repositories": {
     "backend": {
-      "revision": "47ae136cb06108c7f52f82e3fa5cc67604bc19fe",
+      "revision": "f1b016d2822cedf1d778eda87ee218904fad801e",
       "submodules": {}
     },
     "vendistri": {
-      "revision": "268ec896194f64e4b1cdef4a57372a6e557d1398",
+      "revision": "fa5b20b8bd9fb395a1940423528fc86b52bfceae",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
-          "revision": "679cfb18874b2b1222c24bb2993c71ca516a93a2"
+          "revision": "b820281a851a83ef81bb761c1b4c13e22ca7c230"
         }
       }
     },
     "marketplace": {
-      "revision": "9d82b67a4c812e047522cc30774fe9b7457e4cee",
+      "revision": "1f2621ff095005620f03db18ab18748cb67b5593",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
-          "revision": "932b9864bb4d8c4b52e786c0c53ddffe1a0d08e6"
+          "revision": "b820281a851a83ef81bb761c1b4c13e22ca7c230"
         }
       }
     },
     "home_page": {
-      "revision": "b36ac7f66070ef723ad9d70e0f96c1bc8853f8d1",
+      "revision": "5546d2f46173f0498ac2327d1b157e4968a97ff5",
       "submodules": {}
     }
   },
   "production_python": "3.14.4",
-  "portal_asset_manifest_sha256": "90505bb86a15838b534abc9d8d14e9f816b039cffa52b0e383889afd26623b75",
-  "production_backend_baseline": "6138b72752ce83a9be315b2afb9c544d232ec839",
-  "migration_adaptation": "Managed PostgreSQL/Redis runtime monitoring configuration, cherry-picked onto deployed production 6138b72. All 1,333 backend source file hashes match the tested and installed rehearsal candidate; application behavior and dependencies retain the deployed baseline."
+  "portal_asset_manifest_sha256": "5cdf0df72efeaff7b9181438bc0cdf9595507b41165699f7962d0b7ef0e358e0",
+  "production_backend_baseline": "f1b016d2822cedf1d778eda87ee218904fad801e",
+  "migration_adaptation": "November 29 nonhardware software release: 39 software migrations rehearsed on restored production data, applied once with all writers fenced; subsequent response-schema hotfixes require no migration.",
+  "release_evidence": {
+    "date": "2026-11-29",
+    "base_package_sha256": "bee813df2ab4b51a211da4afe34c47c07ab24189dc3cc188235563905ffe8e7f",
+    "final_portal_package_sha256": "b34aa38600c07f070a5d7e0b3ff77022541b28530fd430ff9e192305fe19facb",
+    "database_backup_sha256": "3fcc0329ba89f262527ee1723a8d1e241f7118c5d361e0607b568b1aa1ce9fe1",
+    "hardware_changes_excluded": true,
+    "http_api_lifetime": "infinity",
+    "physical_navigation_acceptance": "pending"
+  },
+  "native_candidates": {
+    "app-ios": {
+      "revision": "059fceee8ec57365bd9aaf488302949acf072272",
+      "version": "1.4.80",
+      "build": 112,
+      "hardware_enabled": false,
+      "public_store_submission": false
+    },
+    "app-android": {
+      "revision": "f4327d33d3976f85bdc0760b783980fe3f928403",
+      "version": "1.0.119",
+      "build": 127,
+      "hardware_enabled": false,
+      "public_store_submission": false
+    }
+  }
 }

@@ -24,11 +24,10 @@ IPAddressAllow=127.0.0.0/8 172.26.0.0/16 172.31.0.0/16
 
 
 def configure_units(api_runtime, root=ROOT, destination=Path('/etc/systemd/system')):
-    secondary_runtime = '4h30m' if api_runtime == '4h' else '4h'
-    for original, destination_name, port, runtime in [
-        ('proclaws-api-2.service', 'proclaws.service', '8003', api_runtime),
-        ('proclaws-api-2.service', 'proclaws-api-2.service', '8005', secondary_runtime),
-        ('vendistri-realtime.service', 'vendistri-realtime.service', '8013', api_runtime),
+    for original, destination_name, port in [
+        ('proclaws-api-2.service', 'proclaws.service', '8003'),
+        ('proclaws-api-2.service', 'proclaws-api-2.service', '8005'),
+        ('vendistri-realtime.service', 'vendistri-realtime.service', '8013'),
     ]:
         unit = (root / 'deploy/systemd' / original).read_text()
         unit = unit.replace('EnvironmentFile=/etc/proclaws/aws-kms.env\n', '')
@@ -37,7 +36,14 @@ def configure_units(api_runtime, root=ROOT, destination=Path('/etc/systemd/syste
         unit = unit.replace('After=network.target postgresql.service redis-server.service', 'After=network-online.target remote-fs.target')
         unit = unit.replace('After=network.target redis.service', 'After=network-online.target remote-fs.target')
         unit = unit.replace('Wants=redis.service\n', '')
-        unit = unit.replace('-p 8005', '-p ' + port).replace('RuntimeMaxSec=4h30m', 'RuntimeMaxSec=' + runtime)
+        unit = unit.replace('-p 8005', '-p ' + port)
+        if destination_name in ('proclaws.service', 'proclaws-api-2.service'):
+            # One HTTP lifetime policy, including when adapting older templates.
+            unit = '\n'.join(line for line in unit.splitlines() if not line.startswith('RuntimeMaxSec=')) + '\n'
+            unit += (root / 'deploy/systemd/zz-proclaws-api-runtime.conf').read_text()
+        else:
+            # Preserve the historical rehearsal argument for a timed realtime template only.
+            unit = unit.replace('RuntimeMaxSec=4h30m', 'RuntimeMaxSec=' + api_runtime)
         (destination / destination_name).write_text(unit + EGRESS)
 
 

@@ -7,3 +7,9 @@ backend.zip
 !.vscode/settings.json
 backend/run/django-cache/
 app-android/
+
+# Independent repositories and local release evidence.
+/app-ios/
+/getproclaws/
+/hardware/
+/.release-candidates/

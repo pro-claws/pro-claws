@@ -1,34 +1,69 @@
 {
   "repositories": {
     "backend": {
-      "revision": "47ae136cb06108c7f52f82e3fa5cc67604bc19fe",
+      "revision": "e70da7e785414ac5f6dee7f4dc3bb0743f427829",
       "submodules": {}
     },
     "vendistri": {
-      "revision": "268ec896194f64e4b1cdef4a57372a6e557d1398",
+      "revision": "1bee552c28e20979efabfcd6bbb44b15cc0fc852",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
-          "revision": "679cfb18874b2b1222c24bb2993c71ca516a93a2"
+          "revision": "9c176d30e2b17a33cb54565b092062022776e083"
         }
       }
     },
     "marketplace": {
-      "revision": "9d82b67a4c812e047522cc30774fe9b7457e4cee",
+      "revision": "42cbdf1abd879a392a7714a8832ec2d5f68b7dcf",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
-          "revision": "932b9864bb4d8c4b52e786c0c53ddffe1a0d08e6"
+          "revision": "9c176d30e2b17a33cb54565b092062022776e083"
         }
       }
     },
     "home_page": {
-      "revision": "b36ac7f66070ef723ad9d70e0f96c1bc8853f8d1",
+      "revision": "5546d2f46173f0498ac2327d1b157e4968a97ff5",
       "submodules": {}
     }
   },
   "production_python": "3.14.4",
-  "portal_asset_manifest_sha256": "90505bb86a15838b534abc9d8d14e9f816b039cffa52b0e383889afd26623b75",
-  "production_backend_baseline": "6138b72752ce83a9be315b2afb9c544d232ec839",
-  "migration_adaptation": "Managed PostgreSQL/Redis runtime monitoring configuration, cherry-picked onto deployed production 6138b72. All 1,333 backend source file hashes match the tested and installed rehearsal candidate; application behavior and dependencies retain the deployed baseline."
+  "portal_asset_manifest_sha256": "502fab24dfcdc1cbd48d8898cd7f0883932b07a732c92d94c69a1a4338f34c18",
+  "production_backend_baseline": "f1b016d2822cedf1d778eda87ee218904fad801e",
+  "migration_adaptation": "November 29 nonhardware software release: 39 software migrations rehearsed on restored production data, applied once with all writers fenced; subsequent response-schema hotfixes require no migration.",
+  "release_evidence": {
+    "date": "2026-11-30",
+    "package_sha256": "11e0a4505841777f8fbfe4df5d08e7eceee3003cc7a86434cb41028ae4015705",
+    "production_status": "staged; rolling deployment in progress",
+    "database_backup_sha256": "3fcc0329ba89f262527ee1723a8d1e241f7118c5d361e0607b568b1aa1ce9fe1",
+    "hardware_changes_excluded": true,
+    "http_api_lifetime": "infinity",
+    "physical_navigation_acceptance": "pending",
+    "backend_checks": "341 passed; production-contract fixture rerun passed",
+    "portal_focused_tests": 394,
+    "android_unit_tests": 1371,
+    "infra_tests": 9,
+    "local_pending_migrations": 0
+  },
+  "native_candidates": {
+    "app-ios": {
+      "revision": "c50d27ca472e433a3c31493f519f3ab1ce068544",
+      "version": "1.4.81",
+      "build": 113,
+      "hardware_enabled": false,
+      "public_store_submission": false,
+      "installed_device": "iPhone 17 Pro Max",
+      "installation": "Release com.vendistri.operations, verified launch"
+    },
+    "app-android": {
+      "revision": "6e4ff104ded980d848152f23b73a726bdc36d615",
+      "version": "1.0.120",
+      "build": 128,
+      "hardware_enabled": false,
+      "public_store_submission": false,
+      "installed_device": "SM-A025U R9HR50DV6MA",
+      "installation": "Google Play Internal App Sharing; com.android.vending verified; cold launch passed",
+      "bundle_sha256": "a878176c0df37f99bea4142386177a14844196dc68ba57aaf0aadf94af9e1215"
+    }
+  }
 }

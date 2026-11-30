@@ -1,0 +1,19 @@
+# Include inside the reviewed HTTPS VirtualHost for HARDWARE_FIRMWARE_HOST.
+# This is a template, not an installed endpoint. Keep existing application routes.
+# Publisher owns /var/lib/vendistri-firmware; web workers receive read access only.
+TraceEnable Off
+Alias "/firmware/" "/var/lib/vendistri-firmware/"
+<Directory "/var/lib/vendistri-firmware/">
+    AllowOverride None
+    Options None
+    SetHandler default-handler
+    ForceType application/octet-stream
+    Require method GET HEAD
+    <FilesMatch "^\.">
+        Require all denied
+    </FilesMatch>
+    <IfModule mod_headers.c>
+        Header always set Cache-Control "public, max-age=31536000, immutable"
+        Header always set X-Content-Type-Options "nosniff"
+    </IfModule>
+</Directory>

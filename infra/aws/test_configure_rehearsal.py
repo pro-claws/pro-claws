@@ -29,9 +29,10 @@ class RehearsalUnitsTest(unittest.TestCase):
                         'Restart=always\nRuntimeMaxSec=4h30m\n')
             for name in ('proclaws-api-2.service', 'vendistri-realtime.service'):
                 (templates / name).write_text(original)
+            (templates / 'zz-proclaws-api-runtime.conf').write_text('[Service]\nRuntimeMaxSec=infinity\n')
             configure_units('4h', root, destination)
-            for name, port, runtime in [('proclaws.service', '8003', '4h'),
-                                        ('proclaws-api-2.service', '8005', '4h30m'),
+            for name, port, runtime in [('proclaws.service', '8003', 'infinity'),
+                                        ('proclaws-api-2.service', '8005', 'infinity'),
                                         ('vendistri-realtime.service', '8013', '4h')]:
                 unit = (destination / name).read_text()
                 for value in ('MemoryMax=1G', 'CPUQuota=150%', 'Restart=always',
@@ -39,6 +40,8 @@ class RehearsalUnitsTest(unittest.TestCase):
                               'RequiresMountsFor=/mnt/vendistri-media',
                               'DJANGO_SETTINGS_MODULE=vendistri_rehearsal', '-p ' + port):
                     self.assertIn(value, unit)
+                if name != 'vendistri-realtime.service':
+                    self.assertEqual(unit.count('RuntimeMaxSec='), 1)
                 self.assertNotIn('/etc/proclaws/aws-kms.env', unit)
                 self.assertNotIn('DJANGO_SETTINGS_MODULE=src.settings', unit)
 

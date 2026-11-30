@@ -1,0 +1,26 @@
+# Mosquitto 2.1.2. Review paths, network bindings and limits on the target host.
+# Only this TLS listener is exposed. Never add an unauthenticated listener.
+user vendistri-hardware
+listener 8883
+allow_anonymous false
+require_certificate true
+use_identity_as_username false
+cafile /etc/vendistri-hardware/client-ca.pem
+certfile /etc/vendistri-hardware/broker-chain.pem
+keyfile /etc/vendistri-hardware/broker.key
+tls_version tlsv1.2
+plugin /usr/local/lib/vendistri_identity.so
+plugin_opt_environment production
+plugin_opt_authorization_file /var/lib/vendistri-hardware/authorization.txt
+persistence true
+persistence_location /var/lib/vendistri-hardware/
+autosave_interval 1
+persistent_client_expiration 1d
+max_packet_size 40000
+max_queued_messages 10000
+max_queued_bytes 16777216
+max_inflight_messages 1
+max_connections 1000
+connection_messages false
+log_type error
+log_type warning

@@ -1,0 +1,21 @@
+[Unit]
+Description=Vendistri authenticated hardware MQTT broker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=vendistri-hardware
+Group=vendistri-hardware
+ExecStart=/usr/sbin/mosquitto -c /etc/vendistri-hardware/mosquitto.conf
+Restart=on-failure
+RestartSec=2
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/vendistri-hardware
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

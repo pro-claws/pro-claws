@@ -1,0 +1,22 @@
+[Unit]
+Description=Vendistri hardware MQTT dispatcher
+After=network-online.target vendistri-hardware-broker.service
+Wants=network-online.target
+
+[Service]
+User=vendistri-hardware
+Group=vendistri-hardware
+WorkingDirectory=/opt/vendistri/backend
+EnvironmentFile=/etc/vendistri-hardware/runtime.env
+ExecStart=/opt/vendistri/backend/proclaws_be_env/bin/python manage.py dispatch_hardware
+Restart=on-failure
+RestartSec=2
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/vendistri-hardware
+
+[Install]
+WantedBy=multi-user.target

@@ -6,6 +6,7 @@ import shlex
 import subprocess
 
 SCRATCH = Path('/private/tmp/vendistri-aws-prepare')
+HTTP_RUNTIME_PROFILE = Path(__file__).resolve().parents[2] / 'backend/deploy/systemd/zz-proclaws-api-runtime.conf'
 UNITS = ['proclaws.service', 'proclaws-api-2.service', 'vendistri-realtime.service',
          'vendistri-bg-tasks.service', 'vendistri-telemetry-worker.service',
          'vendistri-documents-worker.service', 'vendistri-shipping-worker.service',
@@ -42,11 +43,15 @@ def main():
                     raise RuntimeError('Unreviewed source environment file in ' + name)
                 continue
             key, separator, value = line.partition('=')
+            if name in ('proclaws.service', 'proclaws-api-2.service') and key == 'RuntimeMaxSec':
+                continue
             if separator and key in ('After', 'Wants', 'Requires', 'BindsTo', 'PartOf'):
                 value = ' '.join(token for token in value.split()
                                  if token not in local_dependencies and not token.startswith('postgresql@'))
                 line = key + '=' + value
             lines.append(line)
+        if name in ('proclaws.service', 'proclaws-api-2.service'):
+            lines.append(HTTP_RUNTIME_PROFILE.read_text())
         item['text'] = '\n'.join(lines) + '''
     [Unit]
     After=network-online.target remote-fs.target

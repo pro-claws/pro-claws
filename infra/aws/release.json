@@ -1,7 +1,7 @@
 {
   "repositories": {
     "backend": {
-      "revision": "433e61c025df57815b111f0798ea54cd7f97a0d5",
+      "revision": "6a405cf6bb2d971abb77c5d3c2f93e4c8f1631f2",
       "submodules": {}
     },
     "vendistri": {
@@ -29,9 +29,63 @@
   },
   "production_python": "3.14.4",
   "portal_asset_manifest_sha256": "6b7b525b69f30730ae0117ee4071826e5eac6f45053c743188c738ed13c9e31e",
-  "production_backend_baseline": "b6b4d23a9f7ba61df180765684b238c75464b5c2",
+  "production_backend_baseline": "433e61c025df57815b111f0798ea54cd7f97a0d5",
   "migration_adaptation": "Compensation: wages.0013 and 0014 restored and rehearsed in an isolated schema; applied atomically with row counts and old-version INSERT compatibility verified.",
   "release_evidence": {
+    "date": "2026-12-01",
+    "release": "shift-detail-20261201",
+    "production_status": "live on both healthy AWS hosts",
+    "package_sha256": "ef87ca29c2f91dd9d6cf7e4b45d48e0f309c73a1215a879e5aa35412f4d875d3",
+    "backend_changed_files": [
+      "wages/api.py"
+    ],
+    "hardware_changes_excluded": true,
+    "frontend_changed": false,
+    "native_changed": false,
+    "database_or_payroll_data_changed": false,
+    "migration_changed": false,
+    "workers_and_scheduler_restarted": false,
+    "regression": "Growth lead work in wage shift details was prepared twice, causing duplicate assets prefetch and HTTP 500. Shared authorized task projection is now prepared once.",
+    "pre_fix_regression": "confirmed identical assets-prefetch exception",
+    "backend_checks": 132,
+    "production_shift_validation": {
+      "workCount": 35,
+      "travelCount": 14,
+      "workDetailsReadable": true,
+      "readOnly": true
+    },
+    "local_pending_migrations": 0,
+    "production_pending_migrations": 0,
+    "both_targets_healthy": true,
+    "protected_configuration_preserved": true,
+    "worker_and_scheduler_ownership_preserved": true,
+    "rollback": "Previous wages/api.py retained per host; prior complete release and database backups retained",
+    "http_api_lifetime": "infinity",
+    "physical_navigation_acceptance": "pending; no navigation changes in this release"
+  },
+  "native_candidates": {
+    "app-ios": {
+      "revision": "8ee1e5a2c4f260ed8c186838fb201290bac7d6ab",
+      "version": "1.4.85",
+      "build": 117,
+      "hardware_enabled": false,
+      "public_store_submission": false,
+      "installed_device": "iPhone 17 Pro Max",
+      "installation": "Release com.vendistri.operations, verified launch"
+    },
+    "app-android": {
+      "revision": "6c87910f5ef75a27ee86586b779c36b41e90538a",
+      "version": "1.0.123",
+      "build": 131,
+      "hardware_enabled": false,
+      "public_store_submission": true,
+      "installed_device": "SM-A025U R9HR50DV6MA",
+      "installation": "Google Play Internal App Sharing; com.android.vending verified; cold launch passed",
+      "bundle_sha256": "84bd039e64b0192209d8dec8f0bbdd51a107d101cdfdb7c037d5e149ca12ca1c",
+      "store_approval_verified": false
+    }
+  },
+  "previous_release_evidence": {
     "date": "2026-12-01",
     "release": "sales-compensation-20261201",
     "package_sha256": "136583c77f358d885beb34eb1cf72cfab8af23ec5c5ec954da6b89a852f637e7",
@@ -75,53 +129,6 @@
       530.7,
       514.4
     ]
-  },
-  "native_candidates": {
-    "app-ios": {
-      "revision": "8ee1e5a2c4f260ed8c186838fb201290bac7d6ab",
-      "version": "1.4.85",
-      "build": 117,
-      "hardware_enabled": false,
-      "public_store_submission": false,
-      "installed_device": "iPhone 17 Pro Max",
-      "installation": "Release com.vendistri.operations, verified launch"
-    },
-    "app-android": {
-      "revision": "6c87910f5ef75a27ee86586b779c36b41e90538a",
-      "version": "1.0.123",
-      "build": 131,
-      "hardware_enabled": false,
-      "public_store_submission": true,
-      "installed_device": "SM-A025U R9HR50DV6MA",
-      "installation": "Google Play Internal App Sharing; com.android.vending verified; cold launch passed",
-      "bundle_sha256": "84bd039e64b0192209d8dec8f0bbdd51a107d101cdfdb7c037d5e149ca12ca1c",
-      "store_approval_verified": false
-    }
-  },
-  "previous_release_evidence": {
-    "date": "2026-11-30",
-    "release": "travel-van-20261130",
-    "package_sha256": "b9d354a8e7d89ba1cd79125f5696967572acaba818a33639dfce00eb2656d1f1",
-    "production_status": "live on both healthy AWS hosts",
-    "database_backup_sha256": "1b60f08844568a1ce83c3b756e9df7d95fe63f764ca86533e48e0325998bd9fa",
-    "database_backup_bytes": 1286909,
-    "backup_scope": "full public schema; travel, van and migration-record data; prior full backup retained",
-    "hardware_changes_excluded": true,
-    "http_api_lifetime": "infinity",
-    "physical_navigation_acceptance": "pending",
-    "backend_checks": 72,
-    "portal_focused_tests": 220,
-    "portal_typescript": "passed",
-    "local_pending_migrations": 0,
-    "production_pending_migrations": 0,
-    "existing_travel_rows_preserved": 239,
-    "old_model_insert_compatible": true,
-    "verified_staged_files_per_host": 4602,
-    "new_preloaded_files_per_host": 37,
-    "both_targets_healthy": true,
-    "protected_configuration_preserved": true,
-    "worker_and_scheduler_ownership_preserved": true,
-    "frontend_published_after_both_backends": true
   },
   "portal_build_revision": "aa69e7e7b51b6cecbbe01d8ebb5d284a14c45cab"
 }

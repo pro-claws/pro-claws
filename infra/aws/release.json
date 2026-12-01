@@ -1,11 +1,11 @@
 {
   "repositories": {
     "backend": {
-      "revision": "e70da7e785414ac5f6dee7f4dc3bb0743f427829",
+      "revision": "58635e5d38522046ec074fff108c739a32dcd707",
       "submodules": {}
     },
     "vendistri": {
-      "revision": "dcfefa3b8450a3c9431cabe3dfd4ddbc076642f3",
+      "revision": "98d53ef69f1088726264b6bba3e4e336f0c8d759",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
@@ -28,10 +28,55 @@
     }
   },
   "production_python": "3.14.4",
-  "portal_asset_manifest_sha256": "59210677f845be44cbb0d9fed9c1a839f0e0e9966191a0551fbe7f67f57cd394",
+  "portal_asset_manifest_sha256": "eb910a36ee096514ae8e60487f8b4539c5be7b26f9006240270bc217cb6c8f6f",
   "production_backend_baseline": "f1b016d2822cedf1d778eda87ee218904fad801e",
-  "migration_adaptation": "November 29 nonhardware software release: 39 software migrations rehearsed on restored production data, applied once with all writers fenced; subsequent response-schema hotfixes require no migration.",
+  "migration_adaptation": "Evening November 30: additive growth.0013 rehearsed on a full isolated restore, old-model compatibility verified, then applied once; 212 leads preserved.",
   "release_evidence": {
+    "date": "2026-11-30",
+    "release": "software-20261130-evening",
+    "package_sha256": "dab45f44d5b1599c6166557e4c2ec38fc48ee77caa5633425b3caf349c27eacf",
+    "production_status": "live on both healthy AWS hosts",
+    "database_backup_sha256": "06e1a202dcced7a35862731f73d2c38136b61badacb398e9081302389bf3d96d",
+    "database_backup_bytes": 307201094,
+    "hardware_changes_excluded": true,
+    "http_api_lifetime": "infinity",
+    "physical_navigation_acceptance": "pending",
+    "backend_checks": 192,
+    "portal_focused_tests": 176,
+    "portal_typescript": "passed",
+    "ios_focused_checks": 147,
+    "ios_go_breakdown_ui_regression": "passed",
+    "android_focused_tests": 206,
+    "local_pending_migrations": 0,
+    "production_pending_migrations": 0,
+    "verified_staged_files_per_host": 4600,
+    "new_preloaded_files_per_host": 63,
+    "both_targets_healthy": true,
+    "protected_configuration_preserved": true,
+    "worker_and_scheduler_ownership_preserved": true
+  },
+  "native_candidates": {
+    "app-ios": {
+      "revision": "b21f91dd0766eb4cc3aea44082c66cd01e8ec8e1",
+      "version": "1.4.84",
+      "build": 116,
+      "hardware_enabled": false,
+      "public_store_submission": false,
+      "installed_device": "iPhone 17 Pro Max",
+      "installation": "Release com.vendistri.operations, verified launch"
+    },
+    "app-android": {
+      "revision": "ba83683c0e783c188d37fb29c1d59fc957ca814f",
+      "version": "1.0.122",
+      "build": 130,
+      "hardware_enabled": false,
+      "public_store_submission": false,
+      "installed_device": "SM-A025U R9HR50DV6MA",
+      "installation": "Google Play Internal App Sharing; com.android.vending verified; cold launch passed",
+      "bundle_sha256": "be8a568f213e2d08c5ba4d6967e6e88bc9e0d01762e3be404a5f735fc12814bd"
+    }
+  },
+  "previous_release_evidence": {
     "date": "2026-11-30",
     "package_sha256": "11e0a4505841777f8fbfe4df5d08e7eceee3003cc7a86434cb41028ae4015705",
     "production_status": "live on both healthy AWS hosts",
@@ -52,37 +97,5 @@
     "protected_configuration_preserved": true,
     "worker_and_scheduler_ownership_preserved": true
   },
-  "native_candidates": {
-    "app-ios": {
-      "revision": "c50d27ca472e433a3c31493f519f3ab1ce068544",
-      "version": "1.4.81",
-      "build": 113,
-      "hardware_enabled": false,
-      "public_store_submission": false,
-      "installed_device": "iPhone 17 Pro Max",
-      "installation": "Release com.vendistri.operations, verified launch"
-    },
-    "app-android": {
-      "revision": "6e4ff104ded980d848152f23b73a726bdc36d615",
-      "version": "1.0.120",
-      "build": 128,
-      "hardware_enabled": false,
-      "public_store_submission": false,
-      "installed_device": "SM-A025U R9HR50DV6MA",
-      "installation": "Google Play Internal App Sharing; com.android.vending verified; cold launch passed",
-      "bundle_sha256": "a878176c0df37f99bea4142386177a14844196dc68ba57aaf0aadf94af9e1215"
-    }
-  },
-  "previous_release_evidence": {
-    "date": "2026-11-29",
-    "base_package_sha256": "bee813df2ab4b51a211da4afe34c47c07ab24189dc3cc188235563905ffe8e7f",
-    "final_portal_package_sha256": "13498c0bfaaa0d4e1955613c88b97a9e9ae49b6f5a4821b986f65d3117b6156e",
-    "database_backup_sha256": "3fcc0329ba89f262527ee1723a8d1e241f7118c5d361e0607b568b1aa1ce9fe1",
-    "hardware_changes_excluded": true,
-    "http_api_lifetime": "infinity",
-    "physical_navigation_acceptance": "pending",
-    "final_portal_asset_manifest_sha256": "5cdf0df72efeaff7b9181438bc0cdf9595507b41165699f7962d0b7ef0e358e0",
-    "final_portal_verified_on_both_hosts": true
-  },
-  "portal_build_revision": "1bee552c28e20979efabfcd6bbb44b15cc0fc852"
+  "portal_build_revision": "49e14c6147e4ac10ff4c6e562efbe8b96de2052d"
 }

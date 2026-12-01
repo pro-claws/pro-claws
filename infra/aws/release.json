@@ -1,11 +1,11 @@
 {
   "repositories": {
     "backend": {
-      "revision": "b6b4d23a9f7ba61df180765684b238c75464b5c2",
+      "revision": "433e61c025df57815b111f0798ea54cd7f97a0d5",
       "submodules": {}
     },
     "vendistri": {
-      "revision": "495a2b7a512f1cf472e6d84ab78cebb350c493d0",
+      "revision": "aa69e7e7b51b6cecbbe01d8ebb5d284a14c45cab",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
@@ -28,33 +28,53 @@
     }
   },
   "production_python": "3.14.4",
-  "portal_asset_manifest_sha256": "8c9c1b8006610e6442839cecac221663a9e5ca8dd097a962047aa1d331910ecb",
-  "production_backend_baseline": "58635e5d38522046ec074fff108c739a32dcd707",
-  "migration_adaptation": "Travel van: task.0065 and 0066 rehearsed on an isolated scoped restore and applied atomically; 239 existing trips and old-model INSERT compatibility verified.",
+  "portal_asset_manifest_sha256": "6b7b525b69f30730ae0117ee4071826e5eac6f45053c743188c738ed13c9e31e",
+  "production_backend_baseline": "b6b4d23a9f7ba61df180765684b238c75464b5c2",
+  "migration_adaptation": "Compensation: wages.0013 and 0014 restored and rehearsed in an isolated schema; applied atomically with row counts and old-version INSERT compatibility verified.",
   "release_evidence": {
-    "date": "2026-11-30",
-    "release": "travel-van-20261130",
-    "package_sha256": "b9d354a8e7d89ba1cd79125f5696967572acaba818a33639dfce00eb2656d1f1",
+    "date": "2026-12-01",
+    "release": "sales-compensation-20261201",
+    "package_sha256": "136583c77f358d885beb34eb1cf72cfab8af23ec5c5ec954da6b89a852f637e7",
     "production_status": "live on both healthy AWS hosts",
-    "database_backup_sha256": "1b60f08844568a1ce83c3b756e9df7d95fe63f764ca86533e48e0325998bd9fa",
-    "database_backup_bytes": 1286909,
-    "backup_scope": "full public schema; travel, van and migration-record data; prior full backup retained",
+    "database_backup_sha256": "eaaaf26a496943814726c62b32fd90918cb8fdd6c0259c6420d7f2e26883492f",
+    "database_backup_bytes": 1128806,
+    "backup_scope": "Full public schema; compensation and migration-record data; prior full backup and all existing backups retained",
     "hardware_changes_excluded": true,
     "http_api_lifetime": "infinity",
-    "physical_navigation_acceptance": "pending",
-    "backend_checks": 72,
-    "portal_focused_tests": 220,
-    "portal_typescript": "passed",
+    "physical_navigation_acceptance": "pending; no navigation changes in this release",
+    "backend_checks": 485,
+    "backend_check_fixture": "Release tests without data migrations required the shipped active Sales profile fixture for the development seed; corrected fixture passed alongside final audience and old-shift regressions",
+    "migrated_sales_and_mail_checks": 340,
+    "final_focused_checks": 45,
+    "portal_focused_tests": 254,
+    "portal_final_campaign_tests": 36,
+    "portal_typescript": "optimized production build passed",
     "local_pending_migrations": 0,
     "production_pending_migrations": 0,
-    "existing_travel_rows_preserved": 239,
-    "old_model_insert_compatible": true,
-    "verified_staged_files_per_host": 4602,
-    "new_preloaded_files_per_host": 37,
     "both_targets_healthy": true,
     "protected_configuration_preserved": true,
     "worker_and_scheduler_ownership_preserved": true,
-    "frontend_published_after_both_backends": true
+    "frontend_published_after_both_backends": true,
+    "public_verification": {
+      "at": "2026-12-01T16:52:30.181Z",
+      "portalManifestSha256": "6b7b525b69f30730ae0117ee4071826e5eac6f45053c743188c738ed13c9e31e",
+      "publicReadiness": true,
+      "loginShellAndDeepRoute": true,
+      "anonymousApiStatus": 401,
+      "privateMediaStatus": 403,
+      "entrypoints": 2,
+      "websocketConnections": 2
+    },
+    "campaign_status": "draft; sender corrected with before/after audit; 13 eligible recipients and 91 sequence messages prepared; no mail sent",
+    "campaign_eligible_recipients": 13,
+    "campaign_leads_missing_usable_email": 199,
+    "campaign_previews_verified": 91,
+    "prospects_query_before_ms": 8664.1,
+    "prospects_query_after_ms": [
+      1068.3,
+      530.7,
+      514.4
+    ]
   },
   "native_candidates": {
     "app-ios": {
@@ -80,27 +100,28 @@
   },
   "previous_release_evidence": {
     "date": "2026-11-30",
-    "release": "software-20261130-evening",
-    "package_sha256": "dab45f44d5b1599c6166557e4c2ec38fc48ee77caa5633425b3caf349c27eacf",
+    "release": "travel-van-20261130",
+    "package_sha256": "b9d354a8e7d89ba1cd79125f5696967572acaba818a33639dfce00eb2656d1f1",
     "production_status": "live on both healthy AWS hosts",
-    "database_backup_sha256": "06e1a202dcced7a35862731f73d2c38136b61badacb398e9081302389bf3d96d",
-    "database_backup_bytes": 307201094,
+    "database_backup_sha256": "1b60f08844568a1ce83c3b756e9df7d95fe63f764ca86533e48e0325998bd9fa",
+    "database_backup_bytes": 1286909,
+    "backup_scope": "full public schema; travel, van and migration-record data; prior full backup retained",
     "hardware_changes_excluded": true,
     "http_api_lifetime": "infinity",
     "physical_navigation_acceptance": "pending",
-    "backend_checks": 192,
-    "portal_focused_tests": 176,
+    "backend_checks": 72,
+    "portal_focused_tests": 220,
     "portal_typescript": "passed",
-    "ios_focused_checks": 147,
-    "ios_go_breakdown_ui_regression": "passed",
-    "android_focused_tests": 206,
     "local_pending_migrations": 0,
     "production_pending_migrations": 0,
-    "verified_staged_files_per_host": 4600,
-    "new_preloaded_files_per_host": 63,
+    "existing_travel_rows_preserved": 239,
+    "old_model_insert_compatible": true,
+    "verified_staged_files_per_host": 4602,
+    "new_preloaded_files_per_host": 37,
     "both_targets_healthy": true,
     "protected_configuration_preserved": true,
-    "worker_and_scheduler_ownership_preserved": true
+    "worker_and_scheduler_ownership_preserved": true,
+    "frontend_published_after_both_backends": true
   },
-  "portal_build_revision": "cec0ba76ce42f8998005b2d5edba6ad3ae6ccfa7"
+  "portal_build_revision": "aa69e7e7b51b6cecbbe01d8ebb5d284a14c45cab"
 }

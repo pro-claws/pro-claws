@@ -5,7 +5,7 @@
       "submodules": {}
     },
     "vendistri": {
-      "revision": "161c48b6e9fcf065a7515c08f78ad331e5c75880",
+      "revision": "3479b6704e6868f2982e8e8371c225c996a12ee0",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
@@ -93,9 +93,19 @@
         "androidAutoNavigationPreserved": true,
         "liveBackend": true,
         "sourceRevision": "db68cd38c0e7a36478a1829d0b50c4bea035f670",
-        "physicalInstall": "pending user Internal App Sharing upload/link",
+        "physicalInstall": "installed through Google Play Internal App Sharing",
         "releaseBytecodeVerifiedOn": "Samsung SM-A025U",
-        "releaseClassesVerified": 82
+        "releaseClassesVerified": 82,
+        "installedVersionVerified": true,
+        "installerPackageName": "com.android.vending",
+        "installedOn": "Samsung SM-A025U",
+        "deviceOS": "12",
+        "deviceSDK": "31",
+        "debuggable": false,
+        "installedDexMatchesBundle": true,
+        "runningVerified": true,
+        "launchVerified": true,
+        "appDataPreserved": true
       }
     },
     "mobile_policy_changed": false,
@@ -177,5 +187,5 @@
     "physical_navigation_acceptance": "pending; no navigation changes in this release"
   },
   "portal_build_revision": "dc7e9baf1311e08d5963b9d5bd02bf69ba0f4216",
-  "portal_documentation_revision": "161c48b6e9fcf065a7515c08f78ad331e5c75880"
+  "portal_documentation_revision": "3479b6704e6868f2982e8e8371c225c996a12ee0"
 }

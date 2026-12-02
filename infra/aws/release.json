@@ -1,11 +1,11 @@
 {
   "repositories": {
     "backend": {
-      "revision": "6a405cf6bb2d971abb77c5d3c2f93e4c8f1631f2",
+      "revision": "5d1ba9fcb12a628255a645159e7bc21073f4e86f",
       "submodules": {}
     },
     "vendistri": {
-      "revision": "aa69e7e7b51b6cecbbe01d8ebb5d284a14c45cab",
+      "revision": "43318ac8b26d3b2efa3f9647ab937884a0668f3c",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
@@ -28,10 +28,84 @@
     }
   },
   "production_python": "3.14.4",
-  "portal_asset_manifest_sha256": "6b7b525b69f30730ae0117ee4071826e5eac6f45053c743188c738ed13c9e31e",
-  "production_backend_baseline": "433e61c025df57815b111f0798ea54cd7f97a0d5",
-  "migration_adaptation": "Compensation: wages.0013 and 0014 restored and rehearsed in an isolated schema; applied atomically with row counts and old-version INSERT compatibility verified.",
+  "portal_asset_manifest_sha256": "95a7a5534efd8ccf8367455b8502321aaac99655ed7d4c6e4aa1b9b11688f6c1",
+  "production_backend_baseline": "6a405cf6bb2d971abb77c5d3c2f93e4c8f1631f2",
+  "migration_adaptation": "outreach.0006 was rehearsed on a scoped production restore; existing campaign, recipient and message counts and old-version inserts preserved.",
   "release_evidence": {
+    "date": "2026-12-02",
+    "release": "sales-alias-20261202",
+    "production_status": "live on both healthy AWS hosts",
+    "package_sha256": "cbf875494e49a117e71194dd3061c7e9507d0681e11ab8ea00571e287b932732",
+    "database_backup_sha256": "999f63d580d2594dbe4082b795147e9399eef85d124f3c2ce1a9b454e717a5c7",
+    "database_backup_bytes": 1139633,
+    "backup_scope": "Full public schema plus outreach and migration data; prior full backups retained",
+    "hardware_changes_excluded": true,
+    "backend_checks": 205,
+    "final_focused_checks": 3,
+    "portal_focused_tests": 38,
+    "portal_build": "passed with existing lint warnings",
+    "local_pending_migrations": 0,
+    "production_pending_migrations": 0,
+    "both_targets_healthy": true,
+    "protected_configuration_preserved": true,
+    "worker_and_scheduler_ownership_preserved": true,
+    "frontend_published_after_both_backends": true,
+    "campaign": {
+      "campaignId": "d9d74996-b2ec-4390-8553-c4c8a8bec68e",
+      "campaignStatus": "active",
+      "senderEmail": "support@vendistri.com",
+      "connectedMailbox": "mohamed@vendistri.com",
+      "recipients": 28,
+      "preparedSequenceEmails": 196,
+      "earliestSendingWindow": "2026-12-02T14:00:00+00:00",
+      "timezone": "America/New_York",
+      "sentEmails": 0
+    },
+    "public_contact_research": {
+      "websitesChecked": 67,
+      "publishedEmailsAdded": 31,
+      "companyDomainAddresses": 22,
+      "offDomainHeldForReview": 9,
+      "newUniqueRecipients": 15,
+      "paidProviderCalls": 0
+    },
+    "portal_push": "Only the reviewed hardware-free release branch was pushed; development portal history was excluded following automatic approval review.",
+    "public_verification": {
+      "at": "2026-12-02T05:36:06.606Z",
+      "portalManifestSha256": "95a7a5534efd8ccf8367455b8502321aaac99655ed7d4c6e4aa1b9b11688f6c1",
+      "publicReadiness": true,
+      "loginShellAndDeepRoute": true,
+      "anonymousApiStatus": 401,
+      "privateMediaStatus": 403,
+      "entrypoints": 2,
+      "websocketConnections": 2
+    },
+    "http_api_lifetime": "infinity",
+    "physical_navigation_acceptance": "pending; no navigation changes in this release"
+  },
+  "native_candidates": {
+    "app-ios": {
+      "revision": "8ee1e5a2c4f260ed8c186838fb201290bac7d6ab",
+      "version": "1.4.85",
+      "build": 117,
+      "hardware_enabled": false,
+      "public_store_submission": false,
+      "installed_device": "iPhone 17 Pro Max",
+      "installation": "Release com.vendistri.operations, verified launch"
+    },
+    "app-android": {
+      "revision": "6c87910f5ef75a27ee86586b779c36b41e90538a",
+      "version": "1.0.123",
+      "build": 131,
+      "hardware_enabled": false,
+      "public_store_submission": true,
+      "installed_device": "SM-A025U R9HR50DV6MA",
+      "installation": "Google Play Internal App Sharing; com.android.vending verified; cold launch passed",
+      "bundle_sha256": "84bd039e64b0192209d8dec8f0bbdd51a107d101cdfdb7c037d5e149ca12ca1c",
+      "store_approval_verified": false
+    }
+  },
+  "previous_release_evidence": {
     "date": "2026-12-01",
     "release": "shift-detail-20261201",
     "production_status": "live on both healthy AWS hosts",
@@ -63,72 +137,5 @@
     "http_api_lifetime": "infinity",
     "physical_navigation_acceptance": "pending; no navigation changes in this release"
   },
-  "native_candidates": {
-    "app-ios": {
-      "revision": "8ee1e5a2c4f260ed8c186838fb201290bac7d6ab",
-      "version": "1.4.85",
-      "build": 117,
-      "hardware_enabled": false,
-      "public_store_submission": false,
-      "installed_device": "iPhone 17 Pro Max",
-      "installation": "Release com.vendistri.operations, verified launch"
-    },
-    "app-android": {
-      "revision": "6c87910f5ef75a27ee86586b779c36b41e90538a",
-      "version": "1.0.123",
-      "build": 131,
-      "hardware_enabled": false,
-      "public_store_submission": true,
-      "installed_device": "SM-A025U R9HR50DV6MA",
-      "installation": "Google Play Internal App Sharing; com.android.vending verified; cold launch passed",
-      "bundle_sha256": "84bd039e64b0192209d8dec8f0bbdd51a107d101cdfdb7c037d5e149ca12ca1c",
-      "store_approval_verified": false
-    }
-  },
-  "previous_release_evidence": {
-    "date": "2026-12-01",
-    "release": "sales-compensation-20261201",
-    "package_sha256": "136583c77f358d885beb34eb1cf72cfab8af23ec5c5ec954da6b89a852f637e7",
-    "production_status": "live on both healthy AWS hosts",
-    "database_backup_sha256": "eaaaf26a496943814726c62b32fd90918cb8fdd6c0259c6420d7f2e26883492f",
-    "database_backup_bytes": 1128806,
-    "backup_scope": "Full public schema; compensation and migration-record data; prior full backup and all existing backups retained",
-    "hardware_changes_excluded": true,
-    "http_api_lifetime": "infinity",
-    "physical_navigation_acceptance": "pending; no navigation changes in this release",
-    "backend_checks": 485,
-    "backend_check_fixture": "Release tests without data migrations required the shipped active Sales profile fixture for the development seed; corrected fixture passed alongside final audience and old-shift regressions",
-    "migrated_sales_and_mail_checks": 340,
-    "final_focused_checks": 45,
-    "portal_focused_tests": 254,
-    "portal_final_campaign_tests": 36,
-    "portal_typescript": "optimized production build passed",
-    "local_pending_migrations": 0,
-    "production_pending_migrations": 0,
-    "both_targets_healthy": true,
-    "protected_configuration_preserved": true,
-    "worker_and_scheduler_ownership_preserved": true,
-    "frontend_published_after_both_backends": true,
-    "public_verification": {
-      "at": "2026-12-01T16:52:30.181Z",
-      "portalManifestSha256": "6b7b525b69f30730ae0117ee4071826e5eac6f45053c743188c738ed13c9e31e",
-      "publicReadiness": true,
-      "loginShellAndDeepRoute": true,
-      "anonymousApiStatus": 401,
-      "privateMediaStatus": 403,
-      "entrypoints": 2,
-      "websocketConnections": 2
-    },
-    "campaign_status": "draft; sender corrected with before/after audit; 13 eligible recipients and 91 sequence messages prepared; no mail sent",
-    "campaign_eligible_recipients": 13,
-    "campaign_leads_missing_usable_email": 199,
-    "campaign_previews_verified": 91,
-    "prospects_query_before_ms": 8664.1,
-    "prospects_query_after_ms": [
-      1068.3,
-      530.7,
-      514.4
-    ]
-  },
-  "portal_build_revision": "aa69e7e7b51b6cecbbe01d8ebb5d284a14c45cab"
+  "portal_build_revision": "43318ac8b26d3b2efa3f9647ab937884a0668f3c"
 }

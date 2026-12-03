@@ -1,11 +1,11 @@
 {
   "repositories": {
     "backend": {
-      "revision": "3350ac7c53c76178c679be0b3674bf48c83ef38a",
+      "revision": "6d22e7fd1eec507896f9f6f8153586c8c5233c73",
       "submodules": {}
     },
     "vendistri": {
-      "revision": "74d611f01347f8e389a76b7049f15b037ac2920d",
+      "revision": "b4b0af941d765aa6d60a95ff760a9b7e4ad2a236",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
@@ -28,23 +28,26 @@
     }
   },
   "production_python": "3.14.4",
-  "portal_asset_manifest_sha256": "492ad300bee2d0297a325f33d1ee99765e8cae7bc9fe4cd03b5430f1248e92d0",
-  "production_backend_baseline": "3350ac7c53c76178c679be0b3674bf48c83ef38a",
-  "migration_adaptation": "Code-only task clock projection correction; no schema change. Previously applied task.0067 indexes are retained.",
+  "portal_asset_manifest_sha256": "f9d18810a128120bcda4a1671b3a570e8ab0417d9bc269fe2ebd39f33e07307f",
+  "production_backend_baseline": "6d22e7fd1eec507896f9f6f8153586c8c5233c73",
+  "migration_adaptation": "Code-only expense and P&L reporting release; no schema change.",
   "release_evidence": {
     "date": "2026-12-03",
-    "release": "wage-task-time-20261203",
+    "release": "financial-reports-20261203",
     "production_status": "live on both healthy AWS hosts",
-    "scope": "backend task-time projection only",
-    "backend_source": "3350ac7c53c76178c679be0b3674bf48c83ef38a",
-    "package_sha256": "5c9049b71d97e71f17ca7193f9452d86d526c903804c2d004477bf6da06fb850",
-    "runtime_files": 2,
-    "backend_tests": 157,
+    "scope": "comprehensive expense exports, shared downloads and reconciled profit/loss details",
+    "backend_source": "6d22e7fd1eec507896f9f6f8153586c8c5233c73",
+    "portal_source": "b4b0af941d765aa6d60a95ff760a9b7e4ad2a236",
+    "package_sha256": "321702a3f0c5484344a0cd34a7565be1b4ce320c60849a8d15b3a4a1adf4fa33",
+    "runtime_files": 14,
+    "backend_tests": 75,
+    "portal_tests": 133,
+    "responsive_checks": 25,
     "hardware_changes_excluded": true,
     "schema_changed": false,
     "business_rows_changed": false,
     "native_changed": false,
-    "frontend_changed": false,
+    "frontend_changed": true,
     "protected_configuration_preserved": true,
     "worker_and_scheduler_ownership_preserved": true,
     "workers_scheduler_restarted": false,
@@ -52,14 +55,8 @@
     "production_pending_migrations": 0,
     "both_targets_healthy": true,
     "mobile_policy_changed": false,
-    "api_realtime_error_records": 0,
-    "reported_shift_readonly_verification": {
-      "moving_legs": 12,
-      "zero_timed_moving_legs": 0,
-      "integer_wire_values": true
-    },
-    "backup_scope": "Scoped previous runtime files retained; existing database/media backups reused",
-    "frontend_baseline": "software-20261203"
+    "production_financial_reconciliation_read_only": true,
+    "api_realtime_error_records": 0
   },
   "native_candidates": {
     "app-ios": {

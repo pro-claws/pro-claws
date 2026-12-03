@@ -1,11 +1,11 @@
 {
   "repositories": {
     "backend": {
-      "revision": "f79028a335be90c7be2e8fee672b29d3cd232cef",
+      "revision": "f4bc6407b17947f96b7a261bce45ee583fbca12e",
       "submodules": {}
     },
     "vendistri": {
-      "revision": "3479b6704e6868f2982e8e8371c225c996a12ee0",
+      "revision": "dc2e835bbb71818829ae3d3f10953d03fa7582df",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
@@ -14,7 +14,7 @@
       }
     },
     "marketplace": {
-      "revision": "4f6b1a9f7e15d3de2912d14eb3d155985173ba16",
+      "revision": "a532b27d44b7768347cc988275649cc636111552",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
@@ -28,10 +28,204 @@
     }
   },
   "production_python": "3.14.4",
-  "portal_asset_manifest_sha256": "6b3ff9c31cb3f5f2e38453cceff6e289c824b9c7d5c1b0a58c05a537ecbfb692",
-  "production_backend_baseline": "5d1ba9fcb12a628255a645159e7bc21073f4e86f",
-  "migration_adaptation": "No schema changes. Fresh production-source test migration chain passed in its dedicated disposable database.",
+  "portal_asset_manifest_sha256": "492ad300bee2d0297a325f33d1ee99765e8cae7bc9fe4cd03b5430f1248e92d0",
+  "production_backend_baseline": "f4bc6407b17947f96b7a261bce45ee583fbca12e",
+  "migration_adaptation": "task.0067: two additive concurrent lookup indexes; PostgreSQL 14 restored-schema forward/reverse/reapply passed; no business rows changed.",
   "release_evidence": {
+    "date": "2026-12-03",
+    "release": "software-20261203",
+    "production_status": "live on both healthy AWS hosts",
+    "package_sha256": "1ce9edd0130d4eabec6850269e7300c8c6b46f5a40a5acf0cf832370219a8364",
+    "hardware_changes_excluded": true,
+    "validation": {
+      "backendTests": 137,
+      "portalTests": 152,
+      "freshMigrationChain": true,
+      "typescript": "passed",
+      "portalBuild": "passed with existing lint warnings",
+      "marketplaceBuild": "passed with existing chunk-size warning",
+      "homepageProductionVerification": "passed",
+      "postgres14MigrationRehearsal": "forward/reverse/reapply passed",
+      "backupBytes": 1122716,
+      "backupSha256": "4b863900f1c4e1e65fdb865f4763b465725bd14b9c311231a560a0483b767817",
+      "responsiveWidths": [
+        320,
+        375,
+        390,
+        430,
+        768,
+        1024,
+        1440
+      ],
+      "marketplaceTests": 646,
+      "marketplaceTestFiles": 51,
+      "testNotes": "A broad parallel photo-viewer timeout passed in isolation and in the complete serial run. Dependency-cache filesystem allowance was test-only."
+    },
+    "production_pending_migrations": 0,
+    "both_targets_healthy": true,
+    "protected_configuration_preserved": true,
+    "worker_and_scheduler_ownership_preserved": true,
+    "worker_responses": 5,
+    "workers_scheduler_restarted": false,
+    "backend_runtime_changed": true,
+    "schema_changed": "two concurrent lookup indexes",
+    "business_rows_changed": false,
+    "backup_scope": "Schema and migration-history snapshot; prior full backups retained",
+    "public_verification": {
+      "at": "2026-12-03T18:37:46.353Z",
+      "portalManifestSha256": "492ad300bee2d0297a325f33d1ee99765e8cae7bc9fe4cd03b5430f1248e92d0",
+      "publicReadiness": true,
+      "homepageVersion": {
+        "version": "b62a7b83726e2f7432cd92f0"
+      },
+      "publicMarketplaceDeepRoutes": true,
+      "marketplaceSha256": "a5a497b1c3af876101b80791004d09bb59a8e5f949c98121cd7282d5d686fea0",
+      "loginShellAndDeepRoute": true,
+      "anonymousApiStatus": 401,
+      "privateMediaStatus": 403,
+      "entrypoints": 2,
+      "websocketConnections": 2
+    },
+    "browser_verification": {
+      "at": "2026-12-03T18:33:36.183Z",
+      "marketplace": [
+        {
+          "width": 320,
+          "title": "Vending Machine Locations & Opportunities | Vendistri Marketplace",
+          "searchHeight": 41.1875,
+          "inputHeight": 41.1875,
+          "gap": -266.140625,
+          "overflow": false,
+          "bodyText": "MarketplaceBrowse verified vending opportunities.Sign InCreate AccountCart0Recommended opportunities",
+          "catalog": {
+            "count": "27,785 available",
+            "cards": 24
+          }
+        },
+        {
+          "width": 390,
+          "title": "Vending Machine Locations & Opportunities | Vendistri Marketplace",
+          "searchHeight": 41.1875,
+          "inputHeight": 41.1875,
+          "gap": -266.140625,
+          "overflow": false,
+          "bodyText": "MarketplaceBrowse verified vending opportunities.Sign InCreate AccountCart0Recommended opportunities",
+          "catalog": {
+            "count": "27,785 available",
+            "cards": 24
+          }
+        },
+        {
+          "width": 430,
+          "title": "Vending Machine Locations & Opportunities | Vendistri Marketplace",
+          "searchHeight": 41.1875,
+          "inputHeight": 41.1875,
+          "gap": -266.140625,
+          "overflow": false,
+          "bodyText": "MarketplaceBrowse verified vending opportunities.Sign InCreate AccountCart0Recommended opportunities",
+          "catalog": {
+            "count": "27,785 available",
+            "cards": 24
+          }
+        },
+        {
+          "width": 1440,
+          "title": "Vending Machine Locations & Opportunities | Vendistri Marketplace",
+          "searchHeight": 33.34375,
+          "inputHeight": 33.34375,
+          "gap": -163.390625,
+          "overflow": false,
+          "bodyText": "MarketplaceBrowse verified vending opportunities.Sign InCreate AccountCart0Browse and filterAppointm",
+          "catalog": {
+            "count": "27,785 available",
+            "cards": 24
+          }
+        }
+      ],
+      "portal": {
+        "url": "https://secure.vendistri.com/?next=%2Fwages",
+        "overflow": false,
+        "protected": true
+      },
+      "exceptions": []
+    },
+    "native": {
+      "ios": {
+        "platform": "ios",
+        "version": "1.4.87",
+        "build": 119,
+        "sourceRevision": "8c686c29d770238e215e724a8ccb760783e2eeb8",
+        "bundleId": "com.vendistri.operations",
+        "configuration": "Release",
+        "liveBackend": true,
+        "hardwareEnabledInRelease": false,
+        "installedOn": "iPhone 17 Pro Max",
+        "installedVersionVerified": true,
+        "launchVerified": true,
+        "publicStoreSubmissionVerified": false
+      },
+      "android": {
+        "platform": "android",
+        "version": "1.0.125",
+        "build": 133,
+        "sourceRevision": "e06f36888f91eea8d905357cbbc9edf29ed844ad",
+        "path": "/Users/mohamedkatary/pro-claws/app-android/app/release/vendistri-1.0.125-133.aab",
+        "sha256": "83e8a9072b56b50b84fd460f3b2fdd3bc2d412ace24165df217044528e2f267f",
+        "signatureVerified": true,
+        "previousUploadCertificateMatched": true,
+        "hardwareEnabled": false,
+        "liveBackend": true,
+        "androidAutoNavigationPreserved": true,
+        "installedOn": "Samsung SM-A025U",
+        "deviceOS": "12",
+        "installerPackageName": "com.android.vending",
+        "installedVersionVerified": true,
+        "launchVerified": true,
+        "physicalInstall": "Google Play Internal App Sharing",
+        "publicStoreSubmissionVerified": false
+      }
+    },
+    "mobile_policy_changed": false,
+    "store_submission_verified": false,
+    "physical_navigation_acceptance": "pending; route-options UI-only changes preserve existing GPS/location owners"
+  },
+  "native_candidates": {
+    "app-ios": {
+      "platform": "ios",
+      "version": "1.4.87",
+      "build": 119,
+      "sourceRevision": "8c686c29d770238e215e724a8ccb760783e2eeb8",
+      "bundleId": "com.vendistri.operations",
+      "configuration": "Release",
+      "liveBackend": true,
+      "hardwareEnabledInRelease": false,
+      "installedOn": "iPhone 17 Pro Max",
+      "installedVersionVerified": true,
+      "launchVerified": true,
+      "publicStoreSubmissionVerified": false
+    },
+    "app-android": {
+      "platform": "android",
+      "version": "1.0.125",
+      "build": 133,
+      "sourceRevision": "e06f36888f91eea8d905357cbbc9edf29ed844ad",
+      "path": "/Users/mohamedkatary/pro-claws/app-android/app/release/vendistri-1.0.125-133.aab",
+      "sha256": "83e8a9072b56b50b84fd460f3b2fdd3bc2d412ace24165df217044528e2f267f",
+      "signatureVerified": true,
+      "previousUploadCertificateMatched": true,
+      "hardwareEnabled": false,
+      "liveBackend": true,
+      "androidAutoNavigationPreserved": true,
+      "installedOn": "Samsung SM-A025U",
+      "deviceOS": "12",
+      "installerPackageName": "com.android.vending",
+      "installedVersionVerified": true,
+      "launchVerified": true,
+      "physicalInstall": "Google Play Internal App Sharing",
+      "publicStoreSubmissionVerified": false
+    }
+  },
+  "previous_release_evidence": {
     "date": "2026-12-02",
     "release": "software-20261202",
     "production_status": "live on both healthy AWS hosts",
@@ -112,80 +306,6 @@
     "store_submission_verified": false,
     "physical_navigation_acceptance": "pending; no device-location owner or GPS/camera initialization algorithm changes in this release"
   },
-  "native_candidates": {
-    "app-ios": {
-      "revision": "8ee1e5a2c4f260ed8c186838fb201290bac7d6ab",
-      "version": "1.4.85",
-      "build": 117,
-      "hardware_enabled": false,
-      "public_store_submission": false,
-      "installed_device": "iPhone 17 Pro Max",
-      "installation": "Release com.vendistri.operations, verified launch"
-    },
-    "app-android": {
-      "revision": "6c87910f5ef75a27ee86586b779c36b41e90538a",
-      "version": "1.0.123",
-      "build": 131,
-      "hardware_enabled": false,
-      "public_store_submission": true,
-      "installed_device": "SM-A025U R9HR50DV6MA",
-      "installation": "Google Play Internal App Sharing; com.android.vending verified; cold launch passed",
-      "bundle_sha256": "84bd039e64b0192209d8dec8f0bbdd51a107d101cdfdb7c037d5e149ca12ca1c",
-      "store_approval_verified": false
-    }
-  },
-  "previous_release_evidence": {
-    "date": "2026-12-02",
-    "release": "sales-alias-20261202",
-    "production_status": "live on both healthy AWS hosts",
-    "package_sha256": "cbf875494e49a117e71194dd3061c7e9507d0681e11ab8ea00571e287b932732",
-    "database_backup_sha256": "999f63d580d2594dbe4082b795147e9399eef85d124f3c2ce1a9b454e717a5c7",
-    "database_backup_bytes": 1139633,
-    "backup_scope": "Full public schema plus outreach and migration data; prior full backups retained",
-    "hardware_changes_excluded": true,
-    "backend_checks": 205,
-    "final_focused_checks": 3,
-    "portal_focused_tests": 38,
-    "portal_build": "passed with existing lint warnings",
-    "local_pending_migrations": 0,
-    "production_pending_migrations": 0,
-    "both_targets_healthy": true,
-    "protected_configuration_preserved": true,
-    "worker_and_scheduler_ownership_preserved": true,
-    "frontend_published_after_both_backends": true,
-    "campaign": {
-      "campaignId": "d9d74996-b2ec-4390-8553-c4c8a8bec68e",
-      "campaignStatus": "active",
-      "senderEmail": "support@vendistri.com",
-      "connectedMailbox": "mohamed@vendistri.com",
-      "recipients": 28,
-      "preparedSequenceEmails": 196,
-      "earliestSendingWindow": "2026-12-02T14:00:00+00:00",
-      "timezone": "America/New_York",
-      "sentEmails": 0
-    },
-    "public_contact_research": {
-      "websitesChecked": 67,
-      "publishedEmailsAdded": 31,
-      "companyDomainAddresses": 22,
-      "offDomainHeldForReview": 9,
-      "newUniqueRecipients": 15,
-      "paidProviderCalls": 0
-    },
-    "portal_push": "Only the reviewed hardware-free release branch was pushed; development portal history was excluded following automatic approval review.",
-    "public_verification": {
-      "at": "2026-12-02T05:36:06.606Z",
-      "portalManifestSha256": "95a7a5534efd8ccf8367455b8502321aaac99655ed7d4c6e4aa1b9b11688f6c1",
-      "publicReadiness": true,
-      "loginShellAndDeepRoute": true,
-      "anonymousApiStatus": 401,
-      "privateMediaStatus": 403,
-      "entrypoints": 2,
-      "websocketConnections": 2
-    },
-    "http_api_lifetime": "infinity",
-    "physical_navigation_acceptance": "pending; no navigation changes in this release"
-  },
-  "portal_build_revision": "dc7e9baf1311e08d5963b9d5bd02bf69ba0f4216",
-  "portal_documentation_revision": "3479b6704e6868f2982e8e8371c225c996a12ee0"
+  "portal_build_revision": "8f07148fbf5d11907592955a73fcc1ae90ef357c",
+  "portal_documentation_revision": "dc2e835bbb71818829ae3d3f10953d03fa7582df"
 }

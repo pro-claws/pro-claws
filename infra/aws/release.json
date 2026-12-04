@@ -1,11 +1,11 @@
 {
   "repositories": {
     "backend": {
-      "revision": "6d22e7fd1eec507896f9f6f8153586c8c5233c73",
+      "revision": "91a89a4d4ae7c3bb936321f74282e364969d0280",
       "submodules": {}
     },
     "vendistri": {
-      "revision": "b4b0af941d765aa6d60a95ff760a9b7e4ad2a236",
+      "revision": "dd2176a79b825adaadca63b52f0e0abcc11ff779",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
@@ -28,34 +28,29 @@
     }
   },
   "production_python": "3.14.4",
-  "portal_asset_manifest_sha256": "f9d18810a128120bcda4a1671b3a570e8ab0417d9bc269fe2ebd39f33e07307f",
-  "production_backend_baseline": "6d22e7fd1eec507896f9f6f8153586c8c5233c73",
-  "migration_adaptation": "Code-only expense and P&L reporting release; no schema change.",
+  "portal_asset_manifest_sha256": "9654fd1c7888f37e2d18ad8edb41b94821cb1b228fe2a24664e3b1232fe18fc7",
+  "production_backend_baseline": "91a89a4d4ae7c3bb936321f74282e364969d0280",
+  "migration_adaptation": "Code-only compact profit reporting hotfix; no schema change.",
   "release_evidence": {
     "date": "2026-12-03",
-    "release": "financial-reports-20261203",
+    "release": "profit-layout-20261203",
     "production_status": "live on both healthy AWS hosts",
-    "scope": "comprehensive expense exports, shared downloads and reconciled profit/loss details",
-    "backend_source": "6d22e7fd1eec507896f9f6f8153586c8c5233c73",
-    "portal_source": "b4b0af941d765aa6d60a95ff760a9b7e4ad2a236",
-    "package_sha256": "321702a3f0c5484344a0cd34a7565be1b4ce320c60849a8d15b3a4a1adf4fa33",
-    "runtime_files": 14,
-    "backend_tests": 75,
-    "portal_tests": 133,
-    "responsive_checks": 25,
-    "hardware_changes_excluded": true,
+    "backend_source": "91a89a4d4ae7c3bb936321f74282e364969d0280",
+    "portal_source": "dd2176a79b825adaadca63b52f0e0abcc11ff779",
+    "package_sha256": "c69b41e8158862945af89d661d3c42e78abf009fa8ac353cd55f7e2ec70d0df6",
+    "runtime_files": 4,
+    "backend_tests": 76,
+    "portal_tests": 145,
+    "responsive_checks": 30,
     "schema_changed": false,
     "business_rows_changed": false,
-    "native_changed": false,
-    "frontend_changed": true,
+    "hardware_changes_excluded": true,
     "protected_configuration_preserved": true,
     "worker_and_scheduler_ownership_preserved": true,
-    "workers_scheduler_restarted": false,
     "worker_responses": 5,
     "production_pending_migrations": 0,
     "both_targets_healthy": true,
-    "mobile_policy_changed": false,
-    "production_financial_reconciliation_read_only": true,
+    "production_nested_reconciliation_read_only": true,
     "api_realtime_error_records": 0
   },
   "native_candidates": {

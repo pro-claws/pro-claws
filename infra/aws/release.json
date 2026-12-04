@@ -5,7 +5,7 @@
       "submodules": {}
     },
     "vendistri": {
-      "revision": "da69254cf37499f149eab518fe128531053ad1a6",
+      "revision": "8faf63743ae6d932aa800bcebf37203e0a4d7a3e",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
@@ -28,26 +28,25 @@
     }
   },
   "production_python": "3.14.4",
-  "portal_asset_manifest_sha256": "c9ce80c21d9f4cd0415ae1fde15351b957af5aefefa3ab996c31923e76e6f726",
+  "portal_asset_manifest_sha256": "79b30d312f557affcd9bbc1c49319958f433bd2428c587947b1db252e074993a",
   "production_backend_baseline": "91a89a4d4ae7c3bb936321f74282e364969d0280",
-  "migration_adaptation": "Portal-only sortable profit hierarchy hotfix; backend and schema preserved.",
+  "migration_adaptation": "Portal-only mobile report alignment; no backend or schema change.",
   "release_evidence": {
     "date": "2026-12-04",
-    "release": "profit-sort-20261204",
+    "release": "mobile-indent-20261204",
     "production_status": "live on both healthy AWS hosts",
+    "portal_source": "8faf63743ae6d932aa800bcebf37203e0a4d7a3e",
     "backend_source": "91a89a4d4ae7c3bb936321f74282e364969d0280",
-    "portal_source": "da69254cf37499f149eab518fe128531053ad1a6",
-    "package_sha256": "8e813e20be8f18ba160118b02e9fb99c177adc2a1305105e6399f399d7b950d3",
-    "backend_changed": false,
-    "portal_tests": 73,
+    "package_sha256": "07d70212d9f358ba1afe77483e85bb307be9a18dad460febfcc89e0974016416",
+    "portal_tests": 37,
     "responsive_checks": 30,
+    "backend_changed": false,
     "schema_changed": false,
     "business_rows_changed": false,
     "hardware_changes_excluded": true,
     "protected_configuration_preserved": true,
     "worker_and_scheduler_ownership_preserved": true,
-    "both_targets_healthy": true,
-    "api_realtime_error_records": 0
+    "both_targets_healthy": true
   },
   "native_candidates": {
     "app-ios": {
@@ -243,8 +242,8 @@
     "store_submission_verified": false,
     "physical_navigation_acceptance": "pending; route-options UI-only changes preserve existing GPS/location owners"
   },
-  "portal_build_revision": "da69254cf37499f149eab518fe128531053ad1a6",
-  "portal_documentation_revision": "010aae384df9c3e6c0b2ec2500f9e364b94f0ed4",
+  "portal_build_revision": "8faf63743ae6d932aa800bcebf37203e0a4d7a3e",
+  "portal_documentation_revision": "91893f45e46d7c03dd2a95a74f3b282f5d10aba0",
   "backend_build_revision": "3350ac7c53c76178c679be0b3674bf48c83ef38a",
   "pending_native_source_updates": {
     "date": "2026-12-04",

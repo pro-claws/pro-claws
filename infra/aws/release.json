@@ -5,7 +5,7 @@
       "submodules": {}
     },
     "vendistri": {
-      "revision": "dd2176a79b825adaadca63b52f0e0abcc11ff779",
+      "revision": "da69254cf37499f149eab518fe128531053ad1a6",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
@@ -28,29 +28,25 @@
     }
   },
   "production_python": "3.14.4",
-  "portal_asset_manifest_sha256": "9654fd1c7888f37e2d18ad8edb41b94821cb1b228fe2a24664e3b1232fe18fc7",
+  "portal_asset_manifest_sha256": "c9ce80c21d9f4cd0415ae1fde15351b957af5aefefa3ab996c31923e76e6f726",
   "production_backend_baseline": "91a89a4d4ae7c3bb936321f74282e364969d0280",
-  "migration_adaptation": "Code-only compact profit reporting hotfix; no schema change.",
+  "migration_adaptation": "Portal-only sortable profit hierarchy hotfix; backend and schema preserved.",
   "release_evidence": {
-    "date": "2026-12-03",
-    "release": "profit-layout-20261203",
+    "date": "2026-12-04",
+    "release": "profit-sort-20261204",
     "production_status": "live on both healthy AWS hosts",
     "backend_source": "91a89a4d4ae7c3bb936321f74282e364969d0280",
-    "portal_source": "dd2176a79b825adaadca63b52f0e0abcc11ff779",
-    "package_sha256": "c69b41e8158862945af89d661d3c42e78abf009fa8ac353cd55f7e2ec70d0df6",
-    "runtime_files": 4,
-    "backend_tests": 76,
-    "portal_tests": 145,
+    "portal_source": "da69254cf37499f149eab518fe128531053ad1a6",
+    "package_sha256": "8e813e20be8f18ba160118b02e9fb99c177adc2a1305105e6399f399d7b950d3",
+    "backend_changed": false,
+    "portal_tests": 73,
     "responsive_checks": 30,
     "schema_changed": false,
     "business_rows_changed": false,
     "hardware_changes_excluded": true,
     "protected_configuration_preserved": true,
     "worker_and_scheduler_ownership_preserved": true,
-    "worker_responses": 5,
-    "production_pending_migrations": 0,
     "both_targets_healthy": true,
-    "production_nested_reconciliation_read_only": true,
     "api_realtime_error_records": 0
   },
   "native_candidates": {
@@ -247,7 +243,21 @@
     "store_submission_verified": false,
     "physical_navigation_acceptance": "pending; route-options UI-only changes preserve existing GPS/location owners"
   },
-  "portal_build_revision": "8f07148fbf5d11907592955a73fcc1ae90ef357c",
-  "portal_documentation_revision": "74d611f01347f8e389a76b7049f15b037ac2920d",
-  "backend_build_revision": "3350ac7c53c76178c679be0b3674bf48c83ef38a"
+  "portal_build_revision": "da69254cf37499f149eab518fe128531053ad1a6",
+  "portal_documentation_revision": "010aae384df9c3e6c0b2ec2500f9e364b94f0ed4",
+  "backend_build_revision": "3350ac7c53c76178c679be0b3674bf48c83ef38a",
+  "pending_native_source_updates": {
+    "date": "2026-12-04",
+    "ios": {
+      "sourceRevision": "8da4205db4d36e88a8da84c298d8b267619c463b",
+      "tests": 78,
+      "change": "Resume native paused CarPlay guidance after fresh location/progress or arrival"
+    },
+    "android": {
+      "sourceRevision": "f48e8c352e6ab084c58b0d0b33eae2ba63d67fb1",
+      "tests": 92,
+      "change": "Verify shared location-loss and arrival recovery for Android Auto"
+    },
+    "physical_navigation_acceptance": "pending on both platforms; no mobile binary release or installation in this hotfix"
+  }
 }

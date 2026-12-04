@@ -5,7 +5,7 @@
       "submodules": {}
     },
     "vendistri": {
-      "revision": "8faf63743ae6d932aa800bcebf37203e0a4d7a3e",
+      "revision": "429468936d194cd2a804bf45ab5cae3d282d4434",
       "submodules": {
         "packages/ui": {
           "repository": "ui",
@@ -28,17 +28,17 @@
     }
   },
   "production_python": "3.14.4",
-  "portal_asset_manifest_sha256": "79b30d312f557affcd9bbc1c49319958f433bd2428c587947b1db252e074993a",
+  "portal_asset_manifest_sha256": "8a4daf19bb9a95c2f8a3f799509213387994a4c82844dbd7d269fc5f0bb7e778",
   "production_backend_baseline": "91a89a4d4ae7c3bb936321f74282e364969d0280",
-  "migration_adaptation": "Portal-only mobile report alignment; no backend or schema change.",
+  "migration_adaptation": "Portal-only expense status and header alignment; no backend or schema change.",
   "release_evidence": {
     "date": "2026-12-04",
-    "release": "mobile-indent-20261204",
+    "release": "status-header-20261204",
     "production_status": "live on both healthy AWS hosts",
-    "portal_source": "8faf63743ae6d932aa800bcebf37203e0a4d7a3e",
+    "portal_source": "429468936d194cd2a804bf45ab5cae3d282d4434",
     "backend_source": "91a89a4d4ae7c3bb936321f74282e364969d0280",
-    "package_sha256": "07d70212d9f358ba1afe77483e85bb307be9a18dad460febfcc89e0974016416",
-    "portal_tests": 37,
+    "package_sha256": "21e35276e24afb242b20d1c256f436bd4dd36609a2441bd858df4754bd907c22",
+    "portal_tests": 134,
     "responsive_checks": 30,
     "backend_changed": false,
     "schema_changed": false,
@@ -242,8 +242,8 @@
     "store_submission_verified": false,
     "physical_navigation_acceptance": "pending; route-options UI-only changes preserve existing GPS/location owners"
   },
-  "portal_build_revision": "8faf63743ae6d932aa800bcebf37203e0a4d7a3e",
-  "portal_documentation_revision": "91893f45e46d7c03dd2a95a74f3b282f5d10aba0",
+  "portal_build_revision": "429468936d194cd2a804bf45ab5cae3d282d4434",
+  "portal_documentation_revision": "fed6b9fed6951855cadc795c86d121e3a03b5065",
   "backend_build_revision": "3350ac7c53c76178c679be0b3674bf48c83ef38a",
   "pending_native_source_updates": {
     "date": "2026-12-04",
